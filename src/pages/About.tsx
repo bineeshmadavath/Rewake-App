@@ -41,7 +41,7 @@ export default function About() {
         >
           <div className="aspect-video rounded-3xl overflow-hidden shadow-2xl bg-primary-50 flex items-center justify-center">
             <img
-              src="https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?auto=format&fit=crop&w=1200&q=80"
+              src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80"
               alt="Our Welcoming Clinic"
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"

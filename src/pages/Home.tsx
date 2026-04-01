@@ -44,7 +44,7 @@ export default function Home() {
             >
               <div className="aspect-square rounded-3xl overflow-hidden shadow-2xl bg-primary-50 flex items-center justify-center">
                 <img
-                  src="https://images.unsplash.com/photo-1576091160550-2173bdd99802?auto=format&fit=crop&w=1200&q=80"
+                  src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80"
                   alt="Professional Physiotherapy Session"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
