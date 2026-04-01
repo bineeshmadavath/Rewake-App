@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        (
+          request.auth.token.email == "bineesh.m@gmail.com" ||
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+        );
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Physios: Publicly readable, Admin can write
+    match /physios/{physioId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Slots: Publicly readable, Patients can update/create during booking, Admin can write
+    match /slots/{slotId} {
+      allow read: if true;
+      allow create, update: if true; // Patients need to update capacity or create generated slots
+      allow delete: if isAdmin();
+    }
+
+    // Bookings: Admin can read/write all, Patients can create
+    match /bookings/{bookingId} {
+      allow create: if true; // Patients can book without login
+      allow read, update, delete: if isAdmin();
+    }
+    
+    // Users: Admin can read/write, Users can read/write their own
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow create: if isAuthenticated() && request.auth.uid == userId && 
+        (request.resource.data.role == 'user' || (request.resource.data.role == 'admin' && request.auth.token.email == "bineesh.m@gmail.com"));
+      allow update: if isAuthenticated() && (
+        isAdmin() || 
+        (request.auth.uid == userId && (
+          request.resource.data.role == resource.data.role || 
+          (request.resource.data.role == 'admin' && request.auth.token.email == "bineesh.m@gmail.com")
+        ))
+      );
+      allow delete: if isAdmin();
+    }
+  }
+}

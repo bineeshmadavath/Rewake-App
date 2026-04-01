@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "Physio": {
+      "title": "Physio",
+      "description": "A physiotherapist working at the center",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the physio" },
+        "specialization": { "type": "string", "description": "Area of expertise" },
+        "phone": { "type": "string", "description": "Contact number" },
+        "working_days": { "type": "array", "items": { "type": "string" }, "description": "Days of the week the physio works (e.g., ['Monday', 'Tuesday'])" },
+        "working_hours": { "type": "object", "properties": { "start": { "type": "string" }, "end": { "type": "string" } }, "description": "Working hours for the physio" },
+        "is_active": { "type": "boolean", "description": "Whether the physio is currently active" }
+      },
+      "required": ["name", "specialization", "phone", "working_days", "working_hours", "is_active"]
+    },
+    "Slot": {
+      "title": "Slot",
+      "description": "An appointment slot for a specific date and time",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date", "description": "Date of the slot (YYYY-MM-DD)" },
+        "start_time": { "type": "string", "description": "Start time of the slot (HH:MM)" },
+        "end_time": { "type": "string", "description": "End time of the slot (HH:MM)" },
+        "slot_capacity": { "type": "integer", "description": "Total number of patients that can be seen in this slot" },
+        "available_capacity": { "type": "integer", "description": "Number of remaining spots in this slot" },
+        "is_blocked": { "type": "boolean", "description": "Whether the slot is manually blocked by admin" }
+      },
+      "required": ["date", "start_time", "end_time", "slot_capacity", "available_capacity", "is_blocked"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "An appointment booking made by a patient",
+      "type": "object",
+      "properties": {
+        "patient_name": { "type": "string", "description": "Name of the patient" },
+        "patient_phone": { "type": "string", "description": "Phone number of the patient" },
+        "ailment": { "type": "string", "description": "Condition or ailment" },
+        "notes": { "type": "string", "description": "Optional notes from the patient" },
+        "physio_id": { "type": "string", "description": "ID of the physio, or 'any' for any available physio" },
+        "slot_id": { "type": "string", "description": "ID of the slot" },
+        "status": { "type": "string", "enum": ["confirmed", "completed", "cancelled"], "description": "Current status of the booking" },
+        "created_at": { "type": "string", "format": "date-time", "description": "When the booking was created" }
+      },
+      "required": ["patient_name", "patient_phone", "ailment", "physio_id", "slot_id", "status", "created_at"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile with role-based access control",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "description": "Email of the user" },
+        "role": { "type": "string", "enum": ["admin", "staff", "user"], "description": "Role of the user" },
+        "displayName": { "type": "string", "description": "Display name of the user" },
+        "photoURL": { "type": "string", "description": "Photo URL of the user" },
+        "created_at": { "type": "string", "format": "date-time", "description": "When the user was created" },
+        "lastLogin": { "type": "string", "format": "date-time", "description": "When the user last logged in" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "physios": { "schema": "Physio", "description": "Collection of physios" },
+    "slots": { "schema": "Slot", "description": "Collection of appointment slots" },
+    "bookings": { "schema": "Booking", "description": "Collection of patient bookings" },
+    "users": { "schema": "User", "description": "Collection of user profiles" }
+  }
+}
