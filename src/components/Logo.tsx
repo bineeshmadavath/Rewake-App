@@ -33,23 +33,23 @@ export default function Logo({ className }: LogoProps) {
       />
       
       {/* Exact Central Figure from the shared logo */}
-      <circle cx="50" cy="56" r="6" stroke="#001F2D" strokeWidth="8"/>
-      <path 
-        d="M32 58C32 70 40 78 50 78C60 78 68 70 68 58" 
-        stroke="#001F2D" 
-        strokeWidth="8" 
+      <circle cx="50" cy="56" r="6" stroke="#050708" strokeWidth="8"/>
+      <path
+        d="M32 58C32 70 40 78 50 78C60 78 68 70 68 58"
+        stroke="#050708"
+        strokeWidth="8"
         strokeLinecap="round"
       />
-      <path 
-        d="M44 78V96" 
-        stroke="#001F2D" 
-        strokeWidth="8" 
+      <path
+        d="M44 78V96"
+        stroke="#050708"
+        strokeWidth="8"
         strokeLinecap="round"
       />
-      <path 
-        d="M56 78V96" 
-        stroke="#001F2D" 
-        strokeWidth="8" 
+      <path
+        d="M56 78V96"
+        stroke="#050708"
+        strokeWidth="8"
         strokeLinecap="round"
       />
     </svg>

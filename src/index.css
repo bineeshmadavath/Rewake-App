@@ -1,14 +1,65 @@
 @import "tailwindcss";
 
 @theme {
+  /* Brand cyan — anchored to the exact logo color #05A9CE (primary-500);
+     darker steps stay in the same hue for accessible text & buttons */
   --color-primary-50: #ecf9fc;
-  --color-primary-100: #d1f0f7;
-  --color-primary-200: #a2e1f0;
-  --color-primary-300: #74d2e8;
-  --color-primary-400: #45c3e1;
-  --color-primary-500: #17b4d9;
-  --color-primary-600: #05a9ce;
-  --color-primary-700: #0487a5;
-  --color-primary-800: #03657c;
-  --color-primary-900: #024352;
+  --color-primary-100: #d0f1f8;
+  --color-primary-200: #a3e3f1;
+  --color-primary-300: #6dd1e8;
+  --color-primary-400: #2fbbdc;
+  --color-primary-500: #05a9ce;
+  --color-primary-600: #048cac;
+  --color-primary-700: #04708a;
+  --color-primary-800: #06586c;
+  --color-primary-900: #073f4e;
+
+  /* Ink — anchored to the logo's near-black #050708, with a cool neutral ramp */
+  --color-ink-50: #f4f6f7;
+  --color-ink-100: #e3e7e9;
+  --color-ink-200: #c3cbcf;
+  --color-ink-300: #99a6ac;
+  --color-ink-400: #6c7b83;
+  --color-ink-500: #4f5d64;
+  --color-ink-600: #3d484e;
+  --color-ink-700: #2c353a;
+  --color-ink-800: #191f23;
+  --color-ink-900: #0c1113;
+
+  /* Cool off-white background with a hint of the brand cyan */
+  --color-paper: #f7fafb;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink-800 antialiased;
+  }
+
+  /* Visible, consistent keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-ink-200);
+    border-radius: 9999px;
+  }
 }

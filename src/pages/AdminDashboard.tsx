@@ -286,7 +286,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
   return (
     <div className="flex flex-col md:flex-row min-h-[calc(100vh-4rem)]">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-slate-900 text-slate-400 p-6 space-y-8">
+      <aside className="w-full md:w-64 bg-ink-900 text-ink-400 p-6 space-y-8">
         <div className="flex items-center space-x-3 text-white mb-10">
           <div className="bg-primary-500 p-2 rounded-lg">
             <LayoutDashboard className="h-5 w-5 text-white" />
@@ -299,7 +299,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
             onClick={() => setActiveTab('bookings')}
             className={cn(
               "w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
-              activeTab === 'bookings' ? "bg-primary-600 text-white shadow-lg" : "hover:bg-slate-800 hover:text-white"
+              activeTab === 'bookings' ? "bg-primary-700 text-white shadow-lg" : "hover:bg-ink-800 hover:text-white"
             )}
           >
             <ClipboardList className="h-5 w-5" />
@@ -309,7 +309,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
             onClick={() => setActiveTab('physios')}
             className={cn(
               "w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
-              activeTab === 'physios' ? "bg-primary-600 text-white shadow-lg" : "hover:bg-slate-800 hover:text-white"
+              activeTab === 'physios' ? "bg-primary-700 text-white shadow-lg" : "hover:bg-ink-800 hover:text-white"
             )}
           >
             <Users className="h-5 w-5" />
@@ -319,7 +319,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
             onClick={() => setActiveTab('slots')}
             className={cn(
               "w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
-              activeTab === 'slots' ? "bg-primary-600 text-white shadow-lg" : "hover:bg-slate-800 hover:text-white"
+              activeTab === 'slots' ? "bg-primary-700 text-white shadow-lg" : "hover:bg-ink-800 hover:text-white"
             )}
           >
             <Settings className="h-5 w-5" />
@@ -327,7 +327,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
           </button>
         </nav>
 
-        <div className="pt-10 border-t border-slate-800">
+        <div className="pt-10 border-t border-ink-800">
           <button
             onClick={handleLogout}
             className="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-red-500/10 hover:text-red-500 transition-all"
@@ -339,7 +339,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-grow p-6 md:p-10 bg-slate-50 overflow-auto">
+      <main className="flex-grow p-6 md:p-10 bg-paper overflow-auto">
         {error && (
           <div className="mb-8 bg-red-50 border border-red-100 p-6 rounded-2xl flex items-start space-x-4">
             <AlertCircle className="h-6 w-6 text-red-600 flex-shrink-0" />
@@ -361,8 +361,8 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
           <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
-                <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Booking Management</h2>
-                <p className="text-slate-500">View and manage all patient appointments.</p>
+                <h2 className="font-display text-3xl font-semibold text-ink-900">Booking Management</h2>
+                <p className="text-ink-500">View and manage all patient appointments.</p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <button
@@ -374,7 +374,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                 </button>
                 <button
                   onClick={exportToExcel}
-                  className="bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold hover:bg-slate-50 transition-all flex items-center"
+                  className="bg-white border border-ink-200 text-ink-700 px-4 py-2 rounded-xl text-sm font-bold hover:bg-ink-50 transition-all flex items-center"
                 >
                   <Download className="mr-2 h-4 w-4" />
                   Export Excel
@@ -383,75 +383,75 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
             </div>
 
             {/* Filters */}
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-ink-100 grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="relative">
-                <Search className="absolute left-4 top-3 h-5 w-5 text-slate-400" />
+                <Search className="absolute left-4 top-3 h-5 w-5 text-ink-400" />
                 <input
                   type="text"
                   placeholder="Search patient, ailment..."
-                  className="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary-500 outline-none transition-all"
+                  className="w-full pl-12 pr-4 py-2.5 rounded-xl border border-ink-200 focus:ring-2 focus:ring-primary-500 outline-none transition-all"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
               <div className="relative">
-                <Calendar className="absolute left-4 top-3 h-5 w-5 text-slate-400" />
+                <Calendar className="absolute left-4 top-3 h-5 w-5 text-ink-400" />
                 <input
                   type="date"
-                  className="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary-500 outline-none transition-all"
+                  className="w-full pl-12 pr-4 py-2.5 rounded-xl border border-ink-200 focus:ring-2 focus:ring-primary-500 outline-none transition-all"
                   value={filterDate}
                   onChange={(e) => setFilterDate(e.target.value)}
                 />
               </div>
               <div className="flex items-center space-x-3">
-                <Filter className="h-5 w-5 text-slate-400" />
-                <span className="text-sm text-slate-500">Showing {filteredBookings.length} results</span>
+                <Filter className="h-5 w-5 text-ink-400" />
+                <span className="text-sm text-ink-500">Showing {filteredBookings.length} results</span>
               </div>
             </div>
 
             {/* Bookings Table */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+            <div className="bg-white rounded-2xl shadow-sm border border-ink-100 overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-100">
-                      <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Patient</th>
-                      <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Date & Time</th>
-                      <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Physio</th>
-                      <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Ailment</th>
-                      <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
-                      <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+                    <tr className="bg-ink-50 border-b border-ink-100">
+                      <th className="px-6 py-4 text-xs font-bold text-ink-500 uppercase tracking-wider">Patient</th>
+                      <th className="px-6 py-4 text-xs font-bold text-ink-500 uppercase tracking-wider">Date & Time</th>
+                      <th className="px-6 py-4 text-xs font-bold text-ink-500 uppercase tracking-wider">Physio</th>
+                      <th className="px-6 py-4 text-xs font-bold text-ink-500 uppercase tracking-wider">Ailment</th>
+                      <th className="px-6 py-4 text-xs font-bold text-ink-500 uppercase tracking-wider">Status</th>
+                      <th className="px-6 py-4 text-xs font-bold text-ink-500 uppercase tracking-wider text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-ink-100">
                     {loading ? (
                       <tr>
                         <td colSpan={6} className="px-6 py-12 text-center">
-                          <Loader2 className="h-8 w-8 text-primary-600 animate-spin mx-auto" />
+                          <Loader2 className="h-8 w-8 text-primary-700 animate-spin mx-auto" />
                         </td>
                       </tr>
                     ) : filteredBookings.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="px-6 py-12 text-center text-slate-400">
+                        <td colSpan={6} className="px-6 py-12 text-center text-ink-400">
                           No bookings found for the selected criteria.
                         </td>
                       </tr>
                     ) : (
                       filteredBookings.map((booking) => (
-                        <tr key={booking.id} className="hover:bg-slate-50 transition-colors group">
+                        <tr key={booking.id} className="hover:bg-ink-50 transition-colors group">
                           <td className="px-6 py-4">
                             <div className="flex items-center">
-                              <div className="h-10 w-10 rounded-full overflow-hidden mr-3 bg-slate-100 flex items-center justify-center">
+                              <div className="h-10 w-10 rounded-full overflow-hidden mr-3 bg-ink-100 flex items-center justify-center">
                                 <img
                                   src="/avatar-placeholder.svg"
                                   alt={booking.patient_name}
-                                  className="w-6 h-6 text-slate-400"
+                                  className="w-6 h-6 text-ink-400"
                                   referrerPolicy="no-referrer"
                                 />
                               </div>
                               <div>
                                 <div className="flex items-center space-x-2">
-                                  <p className="font-bold text-slate-900">{booking.patient_name}</p>
+                                  <p className="font-bold text-ink-900">{booking.patient_name}</p>
                                   {isDuplicateBooking(booking) && (
                                     <span className="bg-amber-100 text-amber-700 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-tighter flex items-center border border-amber-200">
                                       <AlertCircle className="h-2.5 w-2.5 mr-0.5" />
@@ -459,27 +459,27 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-xs text-slate-500">{booking.patient_phone}</p>
+                                <p className="text-xs text-ink-500">{booking.patient_phone}</p>
                               </div>
                             </div>
                           </td>
                           <td className="px-6 py-4">
-                            <p className="text-sm font-medium text-slate-900">{(booking as any).date}</p>
-                            <p className="text-xs text-slate-500">{(booking as any).start_time} - {(booking as any).end_time}</p>
+                            <p className="text-sm font-medium text-ink-900">{(booking as any).date}</p>
+                            <p className="text-xs text-ink-500">{(booking as any).start_time} - {(booking as any).end_time}</p>
                           </td>
                           <td className="px-6 py-4">
-                            <p className="text-sm text-slate-700">
+                            <p className="text-sm text-ink-700">
                               {booking.physio_id === 'any' ? 'Any' : physios.find(p => p.id === booking.physio_id)?.name || 'Unknown'}
                             </p>
                           </td>
                           <td className="px-6 py-4">
-                            <span className="text-sm text-slate-600">{booking.ailment}</span>
+                            <span className="text-sm text-ink-600">{booking.ailment}</span>
                           </td>
                           <td className="px-6 py-4">
                             <span className={cn(
                               "px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider",
                               booking.status === 'confirmed' ? "bg-blue-50 text-blue-600" :
-                              booking.status === 'completed' ? "bg-primary-50 text-primary-600" :
+                              booking.status === 'completed' ? "bg-primary-50 text-primary-700" :
                               "bg-red-50 text-red-600"
                             )}>
                               {booking.status}
@@ -492,14 +492,14 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                                   setEditingBooking(booking);
                                   setIsEditBookingModalOpen(true);
                                 }}
-                                className="p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+                                className="p-2 text-ink-600 hover:bg-ink-100 rounded-lg transition-colors"
                                 title="Edit Booking"
                               >
                                 <Edit2 className="h-5 w-5" />
                               </button>
                               <button
                                 onClick={() => sendWhatsApp(booking)}
-                                className="p-2 text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
+                                className="p-2 text-primary-700 hover:bg-primary-50 rounded-lg transition-colors"
                                 title="Send WhatsApp"
                               >
                                 <MessageCircle className="h-5 w-5" />
@@ -507,7 +507,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                               {booking.status === 'confirmed' && (
                                 <button
                                   onClick={() => updateBookingStatus(booking.id, 'completed')}
-                                  className="p-2 text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
+                                  className="p-2 text-primary-700 hover:bg-primary-50 rounded-lg transition-colors"
                                   title="Mark Completed"
                                 >
                                   <CheckCircle className="h-5 w-5" />
@@ -522,7 +522,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                               </button>
                               <button
                                 onClick={() => deleteBooking(booking.id)}
-                                className="p-2 text-slate-400 hover:bg-slate-100 rounded-lg transition-colors"
+                                className="p-2 text-ink-400 hover:bg-ink-100 rounded-lg transition-colors"
                                 title="Delete"
                               >
                                 <Trash2 className="h-5 w-5" />
@@ -543,12 +543,12 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
           <div className="space-y-8">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Physios</h2>
-                <p className="text-slate-500">Manage your clinical staff and their schedules.</p>
+                <h2 className="font-display text-3xl font-semibold text-ink-900">Physios</h2>
+                <p className="text-ink-500">Manage your clinical staff and their schedules.</p>
               </div>
               <button
                 onClick={() => setIsAddPhysioModalOpen(true)}
-                className="bg-primary-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-primary-700 transition-all flex items-center"
+                className="bg-primary-700 text-white px-6 py-3 rounded-xl font-bold hover:bg-primary-800 transition-all flex items-center"
               >
                 <Users className="mr-2 h-5 w-5" />
                 Add Physio
@@ -557,43 +557,43 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {physios.map(p => (
-                <div key={p.id} className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                <div key={p.id} className="bg-white p-8 rounded-3xl shadow-sm border border-ink-100 hover:shadow-md transition-all">
                   <div className="flex items-center justify-between mb-6">
-                    <div className="h-16 w-16 rounded-2xl overflow-hidden bg-slate-100 flex items-center justify-center">
+                    <div className="h-16 w-16 rounded-2xl overflow-hidden bg-ink-100 flex items-center justify-center">
                       <img
                         src="/avatar-placeholder.svg"
                         alt={p.name}
-                        className="w-10 h-10 text-slate-400"
+                        className="w-10 h-10 text-ink-400"
                         referrerPolicy="no-referrer"
                       />
                     </div>
                     <div className={cn(
                       "px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider",
-                      p.is_active ? "bg-primary-50 text-primary-600" : "bg-slate-100 text-slate-400"
+                      p.is_active ? "bg-primary-50 text-primary-700" : "bg-ink-100 text-ink-400"
                     )}>
                       {p.is_active ? 'Active' : 'Inactive'}
                     </div>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-1">{p.name}</h3>
-                  <p className="text-sm text-primary-600 font-medium mb-6">{p.specialization}</p>
+                  <h3 className="text-xl font-bold text-ink-900 mb-1">{p.name}</h3>
+                  <p className="text-sm text-primary-700 font-medium mb-6">{p.specialization}</p>
                   
-                  <div className="space-y-4 text-sm text-slate-600">
+                  <div className="space-y-4 text-sm text-ink-600">
                     <div className="flex items-center">
-                      <Phone className="h-4 w-4 mr-3 text-slate-400" />
+                      <Phone className="h-4 w-4 mr-3 text-ink-400" />
                       {p.phone}
                     </div>
                     <div className="flex items-center">
-                      <Calendar className="h-4 w-4 mr-3 text-slate-400" />
+                      <Calendar className="h-4 w-4 mr-3 text-ink-400" />
                       {p.working_days.join(', ')}
                     </div>
                     <div className="flex items-center">
-                      <Clock className="h-4 w-4 mr-3 text-slate-400" />
+                      <Clock className="h-4 w-4 mr-3 text-ink-400" />
                       {p.working_hours.start} - {p.working_hours.end}
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-6 border-t border-slate-50 flex justify-end space-x-3">
-                    <button className="p-2 text-slate-400 hover:bg-slate-50 rounded-lg transition-colors"><Edit2 className="h-5 w-5" /></button>
+                  <div className="mt-8 pt-6 border-t border-ink-50 flex justify-end space-x-3">
+                    <button className="p-2 text-ink-400 hover:bg-ink-50 rounded-lg transition-colors"><Edit2 className="h-5 w-5" /></button>
                     <button className="p-2 text-red-400 hover:bg-red-50 rounded-lg transition-colors"><Trash2 className="h-5 w-5" /></button>
                   </div>
                 </div>
@@ -605,11 +605,11 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
         {activeTab === 'slots' && (
           <div className="space-y-8">
              <div>
-                <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Slot Management</h2>
-                <p className="text-slate-500">Configure clinic hours and manage appointment slots.</p>
+                <h2 className="font-display text-3xl font-semibold text-ink-900">Slot Management</h2>
+                <p className="text-ink-500">Configure clinic hours and manage appointment slots.</p>
               </div>
-              <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
-                <p className="text-slate-600">Slot management features are integrated into the booking flow. Admin specific overrides (blocking slots, manual slots) will be available in the next update.</p>
+              <div className="bg-white p-8 rounded-3xl shadow-sm border border-ink-100">
+                <p className="text-ink-600">Slot management features are integrated into the booking flow. Admin specific overrides (blocking slots, manual slots) will be available in the next update.</p>
               </div>
           </div>
         )}
@@ -623,7 +623,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setIsAddPhysioModalOpen(false)}
-                className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+                className="absolute inset-0 bg-ink-900/40 backdrop-blur-sm"
               />
               <motion.div
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -631,59 +631,59 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 className="relative bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden"
               >
-                <div className="p-8 border-b border-slate-100 flex items-center justify-between">
-                  <h3 className="text-2xl font-bold text-slate-900">Add New Physiotherapist</h3>
+                <div className="p-8 border-b border-ink-100 flex items-center justify-between">
+                  <h3 className="text-2xl font-bold text-ink-900">Add New Physiotherapist</h3>
                   <button 
                     onClick={() => setIsAddPhysioModalOpen(false)}
-                    className="p-2 hover:bg-slate-100 rounded-full transition-colors"
+                    className="p-2 hover:bg-ink-100 rounded-full transition-colors"
                   >
-                    <XCircle className="h-6 w-6 text-slate-400" />
+                    <XCircle className="h-6 w-6 text-ink-400" />
                   </button>
                 </div>
 
                 <form onSubmit={handleAddPhysio} className="p-8 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Full Name</label>
+                    <label className="text-sm font-semibold text-ink-700">Full Name</label>
                     <input
                       required
                       type="text"
                       value={newPhysio.name}
                       onChange={e => setNewPhysio(prev => ({ ...prev, name: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-ink-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
                       placeholder="Dr. John Doe"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-sm font-semibold text-slate-700">Specialization</label>
+                      <label className="text-sm font-semibold text-ink-700">Specialization</label>
                       <input
                         required
                         type="text"
                         value={newPhysio.specialization}
                         onChange={e => setNewPhysio(prev => ({ ...prev, specialization: e.target.value }))}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-ink-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
                         placeholder="Sports Medicine"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-semibold text-slate-700">Phone Number</label>
+                      <label className="text-sm font-semibold text-ink-700">Phone Number</label>
                       <input
                         required
                         type="tel"
                         value={newPhysio.phone}
                         onChange={e => setNewPhysio(prev => ({ ...prev, phone: e.target.value }))}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-ink-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
                         placeholder="+91 98765 43210"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-4">
-                    <label className="text-sm font-semibold text-slate-700 block">Service Time</label>
+                    <label className="text-sm font-semibold text-ink-700 block">Service Time</label>
                     <div className="grid grid-cols-2 gap-4">
-                      <div className="flex items-center space-x-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                        <Clock className="h-5 w-5 text-slate-400" />
+                      <div className="flex items-center space-x-3 bg-ink-50 p-3 rounded-xl border border-ink-100">
+                        <Clock className="h-5 w-5 text-ink-400" />
                         <input
                           type="time"
                           value={newPhysio.working_hours.start}
@@ -691,11 +691,11 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                             ...prev, 
                             working_hours: { ...prev.working_hours, start: e.target.value } 
                           }))}
-                          className="bg-transparent outline-none text-slate-900 font-medium"
+                          className="bg-transparent outline-none text-ink-900 font-medium"
                         />
                       </div>
-                      <div className="flex items-center space-x-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                        <Clock className="h-5 w-5 text-slate-400" />
+                      <div className="flex items-center space-x-3 bg-ink-50 p-3 rounded-xl border border-ink-100">
+                        <Clock className="h-5 w-5 text-ink-400" />
                         <input
                           type="time"
                           value={newPhysio.working_hours.end}
@@ -703,14 +703,14 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                             ...prev, 
                             working_hours: { ...prev.working_hours, end: e.target.value } 
                           }))}
-                          className="bg-transparent outline-none text-slate-900 font-medium"
+                          className="bg-transparent outline-none text-ink-900 font-medium"
                         />
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-4">
-                    <label className="text-sm font-semibold text-slate-700 block">Schedule Basis</label>
+                    <label className="text-sm font-semibold text-ink-700 block">Schedule Basis</label>
                     <div className="flex space-x-4">
                       <button
                         type="button"
@@ -718,8 +718,8 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                         className={cn(
                           "flex-1 py-3 px-4 rounded-xl font-semibold transition-all border",
                           newPhysio.scheduleType === 'daily'
-                            ? "bg-primary-600 text-white border-primary-600 shadow-lg shadow-primary-200"
-                            : "bg-white text-slate-600 border-slate-200 hover:border-primary-300"
+                            ? "bg-primary-700 text-white border-primary-600 shadow-lg shadow-primary-200"
+                            : "bg-white text-ink-600 border-ink-200 hover:border-primary-300"
                         )}
                       >
                         Daily
@@ -730,8 +730,8 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                         className={cn(
                           "flex-1 py-3 px-4 rounded-xl font-semibold transition-all border",
                           newPhysio.scheduleType === 'weekly'
-                            ? "bg-primary-600 text-white border-primary-600 shadow-lg shadow-primary-200"
-                            : "bg-white text-slate-600 border-slate-200 hover:border-primary-300"
+                            ? "bg-primary-700 text-white border-primary-600 shadow-lg shadow-primary-200"
+                            : "bg-white text-ink-600 border-ink-200 hover:border-primary-300"
                         )}
                       >
                         Weekly
@@ -748,8 +748,8 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                             className={cn(
                               "px-3 py-1.5 rounded-lg text-xs font-bold transition-all border",
                               newPhysio.working_days.includes(day)
-                                ? "bg-primary-50 text-primary-600 border-primary-200"
-                                : "bg-white text-slate-400 border-slate-200 hover:border-slate-300"
+                                ? "bg-primary-50 text-primary-700 border-primary-200"
+                                : "bg-white text-ink-400 border-ink-200 hover:border-ink-300"
                             )}
                           >
                             {day.substring(0, 3)}
@@ -763,14 +763,14 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                     <button
                       type="button"
                       onClick={() => setIsAddPhysioModalOpen(false)}
-                      className="flex-1 py-4 px-6 rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition-all"
+                      className="flex-1 py-4 px-6 rounded-xl font-bold text-ink-600 hover:bg-ink-50 transition-all"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="flex-1 py-4 px-6 rounded-xl font-bold bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-xl disabled:opacity-50 flex items-center justify-center"
+                      className="flex-1 py-4 px-6 rounded-xl font-bold bg-ink-900 text-white hover:bg-ink-800 transition-all shadow-xl disabled:opacity-50 flex items-center justify-center"
                     >
                       {isSaving ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Save Physio'}
                     </button>
@@ -790,7 +790,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setIsEditBookingModalOpen(false)}
-                className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+                className="absolute inset-0 bg-ink-900/40 backdrop-blur-sm"
               />
               <motion.div
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -798,57 +798,57 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 className="relative bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden"
               >
-                <div className="p-8 border-b border-slate-100 flex items-center justify-between">
-                  <h3 className="text-2xl font-bold text-slate-900">Edit Patient Details</h3>
+                <div className="p-8 border-b border-ink-100 flex items-center justify-between">
+                  <h3 className="text-2xl font-bold text-ink-900">Edit Patient Details</h3>
                   <button 
                     onClick={() => setIsEditBookingModalOpen(false)}
-                    className="p-2 hover:bg-slate-100 rounded-full transition-colors"
+                    className="p-2 hover:bg-ink-100 rounded-full transition-colors"
                   >
-                    <XCircle className="h-6 w-6 text-slate-400" />
+                    <XCircle className="h-6 w-6 text-ink-400" />
                   </button>
                 </div>
 
                 <form onSubmit={handleEditBooking} className="p-8 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Patient Name</label>
+                    <label className="text-sm font-semibold text-ink-700">Patient Name</label>
                     <input
                       required
                       type="text"
                       value={editingBooking.patient_name}
                       onChange={e => setEditingBooking(prev => prev ? ({ ...prev, patient_name: e.target.value }) : null)}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-ink-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Phone Number</label>
+                    <label className="text-sm font-semibold text-ink-700">Phone Number</label>
                     <input
                       required
                       type="tel"
                       value={editingBooking.patient_phone}
                       onChange={e => setEditingBooking(prev => prev ? ({ ...prev, patient_phone: e.target.value }) : null)}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-ink-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Ailment / Condition</label>
+                    <label className="text-sm font-semibold text-ink-700">Ailment / Condition</label>
                     <input
                       required
                       type="text"
                       value={editingBooking.ailment}
                       onChange={e => setEditingBooking(prev => prev ? ({ ...prev, ailment: e.target.value }) : null)}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-ink-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-slate-700">Notes</label>
+                    <label className="text-sm font-semibold text-ink-700">Notes</label>
                     <textarea
                       rows={3}
                       value={editingBooking.notes || ''}
                       onChange={e => setEditingBooking(prev => prev ? ({ ...prev, notes: e.target.value }) : null)}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-ink-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
                     />
                   </div>
 
@@ -856,14 +856,14 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                     <button
                       type="button"
                       onClick={() => setIsEditBookingModalOpen(false)}
-                      className="flex-1 py-4 px-6 rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition-all"
+                      className="flex-1 py-4 px-6 rounded-xl font-bold text-ink-600 hover:bg-ink-50 transition-all"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="flex-1 py-4 px-6 rounded-xl font-bold bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-xl disabled:opacity-50 flex items-center justify-center"
+                      className="flex-1 py-4 px-6 rounded-xl font-bold bg-ink-900 text-white hover:bg-ink-800 transition-all shadow-xl disabled:opacity-50 flex items-center justify-center"
                     >
                       {isSaving ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Update Details'}
                     </button>

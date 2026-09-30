@@ -46,15 +46,16 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-slate-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+      <div className="flex flex-col items-center justify-center min-h-screen bg-paper gap-4">
+        <div className="animate-spin rounded-full h-12 w-12 border-[3px] border-primary-100 border-t-primary-600"></div>
+        <p className="text-sm font-semibold text-ink-400">Loading Rewake…</p>
       </div>
     );
   }
 
   return (
     <Router>
-      <div className="flex flex-col min-h-screen bg-slate-50 font-sans">
+      <div className="flex flex-col min-h-screen bg-paper font-sans">
         <Navbar user={user} />
         <main className="flex-grow pb-16 md:pb-0">
           <Routes>

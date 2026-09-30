@@ -4,7 +4,6 @@ import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from '../firebase';
 import { Navigate } from 'react-router-dom';
 import { LogIn, Loader2, AlertCircle } from 'lucide-react';
-import Logo from '../components/Logo';
 import { toast } from 'sonner';
 
 interface AdminLoginProps {
@@ -92,27 +91,29 @@ export default function AdminLogin({ user }: AdminLoginProps) {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center bg-slate-50 px-4">
-      <div className="max-w-md w-full bg-white p-12 rounded-3xl shadow-xl border border-slate-100 text-center">
-        <div className="bg-primary-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-8">
-          <Logo className="h-10 w-10 text-primary-600" />
-        </div>
-        <h1 className="text-3xl font-bold text-slate-900 mb-4 tracking-tight">Admin Portal</h1>
-        <p className="text-slate-600 mb-10 leading-relaxed">
+    <div className="min-h-[80vh] flex items-center justify-center px-4">
+      <div className="max-w-md w-full bg-white p-10 md:p-12 rounded-[2rem] shadow-xl border border-ink-100 text-center">
+        <img
+          src="/logo-mark.png"
+          alt="Rewake Physio & Rehab"
+          className="h-20 w-auto mx-auto mb-8"
+        />
+        <h1 className="font-display text-3xl font-semibold text-ink-900 mb-3">Admin Portal</h1>
+        <p className="text-ink-500 mb-10 leading-relaxed">
           Access the management dashboard to handle bookings, physios, and clinic slots.
         </p>
-        
+
         {errorMsg && (
           <div className="mb-8 p-4 bg-red-50 border border-red-100 rounded-xl text-red-600 text-sm flex items-start text-left">
             <AlertCircle className="h-5 w-5 mr-3 flex-shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
         )}
-        
+
         <button
           onClick={handleLogin}
           disabled={loading}
-          className="w-full bg-slate-900 text-white px-8 py-4 rounded-xl font-bold hover:bg-slate-800 transition-all flex items-center justify-center group disabled:opacity-50"
+          className="w-full bg-ink-900 text-white px-8 py-4 rounded-full font-bold hover:bg-ink-800 active:scale-[0.99] transition-all flex items-center justify-center group disabled:opacity-50"
         >
           {loading ? (
             <Loader2 className="h-5 w-5 animate-spin mr-2" />
@@ -123,8 +124,8 @@ export default function AdminLogin({ user }: AdminLoginProps) {
             </>
           )}
         </button>
-        
-        <p className="mt-8 text-xs text-slate-400">
+
+        <p className="mt-8 text-xs text-ink-400">
           Only authorized personnel can access the admin dashboard.
         </p>
       </div>
