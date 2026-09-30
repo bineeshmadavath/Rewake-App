@@ -19,7 +19,7 @@ export default function BottomNav() {
   if (location.pathname.startsWith('/admin')) return null;
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-ink-100 z-50 pb-safe shadow-[0_-4px_16px_rgba(10,30,41,0.06)]">
+    <nav aria-label="Main" className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-ink-100 z-50 pb-safe shadow-[0_-4px_16px_rgba(10,30,41,0.06)]">
       <div className="flex justify-around items-center h-16">
         {navLinks.map((link) => {
           const Icon = link.icon;

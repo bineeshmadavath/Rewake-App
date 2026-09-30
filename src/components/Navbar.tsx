@@ -1,7 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import { User as FirebaseUser } from 'firebase/auth';
 import { Shield, CalendarPlus } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { cn, asset } from '../lib/utils';
+import { Button } from './ui';
 
 interface NavbarProps {
   user: FirebaseUser | null;
@@ -14,10 +15,12 @@ export default function Navbar({ user }: NavbarProps) {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Our Physios', path: '/physios' },
+    { name: 'Case Study', path: '/case-study' },
     { name: 'Contact', path: '/contact' },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) =>
+    location.pathname === path || (path === '/case-study' && location.pathname.startsWith('/work/'));
   const isAdminPath = location.pathname.startsWith('/admin');
 
   return (
@@ -26,14 +29,14 @@ export default function Navbar({ user }: NavbarProps) {
         <div className="flex justify-between items-center h-18 py-3">
           <Link to="/" className="flex items-center shrink-0">
             <img
-              src="/logo-horizontal.png"
+              src={asset('logo-horizontal.png')}
               alt="Rewake Physio & Rehab"
               className="h-8 sm:h-10 w-auto"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -64,13 +67,9 @@ export default function Navbar({ user }: NavbarProps) {
             >
               <Shield className="h-5 w-5" />
             </Link>
-            <Link
-              to="/book"
-              className="flex items-center gap-2 bg-primary-700 text-white pl-4 pr-5 py-2.5 rounded-full text-sm font-bold hover:bg-primary-800 active:scale-[0.98] transition-all shadow-sm shadow-primary-200"
-            >
-              <CalendarPlus className="h-4 w-4" />
+            <Button to="/book" size="sm" icon={CalendarPlus} className="py-2.5 shadow-sm">
               Book Now
-            </Link>
+            </Button>
           </div>
         </div>
       </div>

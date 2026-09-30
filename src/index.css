@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
-@theme {
-  /* Brand cyan — anchored to the exact logo color #05A9CE (primary-500);
-     darker steps stay in the same hue for accessible text & buttons */
+/* `static` emits every token as a CSS variable even if no utility uses it,
+   so the case study can read the live values at runtime. */
+@theme static {
+  /* Brand cyan — anchored to the exact logo color #05A9CE (primary-500).
+     primary-500 is decorative only (2.8:1 on white); text and buttons use 700+. */
   --color-primary-50: #ecf9fc;
   --color-primary-100: #d0f1f8;
   --color-primary-200: #a3e3f1;
@@ -14,12 +16,13 @@
   --color-primary-800: #06586c;
   --color-primary-900: #073f4e;
 
-  /* Ink — anchored to the logo's near-black #050708, with a cool neutral ramp */
+  /* Ink — anchored to the logo's near-black #050708, with a cool neutral ramp.
+     ink-400 is the lightest step allowed for text (4.8:1 on paper). */
   --color-ink-50: #f4f6f7;
   --color-ink-100: #e3e7e9;
   --color-ink-200: #c3cbcf;
   --color-ink-300: #99a6ac;
-  --color-ink-400: #6c7b83;
+  --color-ink-400: #627177;
   --color-ink-500: #4f5d64;
   --color-ink-600: #3d484e;
   --color-ink-700: #2c353a;
@@ -28,6 +31,16 @@
 
   /* Cool off-white background with a hint of the brand cyan */
   --color-paper: #f7fafb;
+
+  /* Status — one hue each, a text-safe shade plus a tint */
+  --color-success-50: #ecfdf5;
+  --color-success-700: #047857;
+  --color-warning-50: #fffbeb;
+  --color-warning-400: #fbbf24;
+  --color-warning-700: #b45309;
+  --color-danger-50: #fef2f2;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
@@ -42,11 +55,24 @@
     @apply bg-paper text-ink-800 antialiased;
   }
 
-  /* Visible, consistent keyboard focus everywhere */
+  /* Visible, consistent keyboard focus everywhere (3.9:1 against white) */
   :focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--color-primary-600);
     outline-offset: 2px;
     border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -61,5 +87,12 @@
   .custom-scrollbar::-webkit-scrollbar-thumb {
     background: var(--color-ink-200);
     border-radius: 9999px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

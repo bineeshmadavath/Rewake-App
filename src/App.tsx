@@ -12,10 +12,12 @@ import BookAppointment from './pages/BookAppointment';
 import Contact from './pages/Contact';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
+import CaseStudy from './pages/CaseStudy';
 import Navbar from './components/Navbar';
 import BottomNav from './components/BottomNav';
 import Footer from './components/Footer';
 import { Toaster } from 'sonner';
+import { MotionConfig } from 'motion/react';
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -54,16 +56,19 @@ export default function App() {
   }
 
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
+      <MotionConfig reducedMotion="user">
       <div className="flex flex-col min-h-screen bg-paper font-sans">
         <Navbar user={user} />
-        <main className="flex-grow pb-16 md:pb-0">
+        <main className="flex-grow pb-16 lg:pb-0">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/physios" element={<Physios />} />
             <Route path="/book" element={<BookAppointment />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/case-study" element={<CaseStudy />} />
+            <Route path="/work/rewake-physio" element={<CaseStudy />} />
             <Route path="/admin/login" element={<AdminLogin user={user} />} />
             <Route 
               path="/admin/*" 
@@ -75,6 +80,7 @@ export default function App() {
         <Footer />
         <Toaster position="top-center" richColors />
       </div>
+      </MotionConfig>
     </Router>
   );
 }

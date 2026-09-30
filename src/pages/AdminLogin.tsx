@@ -5,6 +5,7 @@ import { auth, db } from '../firebase';
 import { Navigate } from 'react-router-dom';
 import { LogIn, Loader2, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
+import { asset } from '../lib/utils';
 
 interface AdminLoginProps {
   user: User | null;
@@ -92,9 +93,9 @@ export default function AdminLogin({ user }: AdminLoginProps) {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-white p-10 md:p-12 rounded-[2rem] shadow-xl border border-ink-100 text-center">
+      <div className="max-w-md w-full bg-white p-10 md:p-12 rounded-4xl shadow-xl border border-ink-100 text-center">
         <img
-          src="/logo-mark.png"
+          src={asset('logo-mark.png')}
           alt="Rewake Physio & Rehab"
           className="h-20 w-auto mx-auto mb-8"
         />
@@ -104,7 +105,7 @@ export default function AdminLogin({ user }: AdminLoginProps) {
         </p>
 
         {errorMsg && (
-          <div className="mb-8 p-4 bg-red-50 border border-red-100 rounded-xl text-red-600 text-sm flex items-start text-left">
+          <div className="mb-8 p-4 bg-danger-50 border border-danger-600/20 rounded-xl text-danger-700 text-sm flex items-start text-left">
             <AlertCircle className="h-5 w-5 mr-3 flex-shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>

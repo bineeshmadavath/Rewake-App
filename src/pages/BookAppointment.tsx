@@ -5,8 +5,11 @@ import { Physio, Slot } from '../types';
 import { getNext7Days, generateSlots } from '../lib/slotUtils';
 import { format } from 'date-fns';
 import { CheckCircle2, Calendar, User, Phone, ClipboardList, Clock, ArrowRight, ArrowLeft, Loader2, Users, Check, Printer } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { cn, initials } from '../lib/utils';
 import { toast } from 'sonner';
+import { Button, SectionHeader, TextField, TextArea } from '../components/ui';
+import { bookingRules, clinic } from '../data/content';
+import { phoneError } from '../lib/validation';
 
 enum OperationType {
   CREATE = 'create',
@@ -65,12 +68,6 @@ const stepLabels = [
   { label: 'Your Details', icon: ClipboardList },
 ];
 
-const inputStyles =
-  'w-full px-4 py-3 rounded-xl border border-ink-200 bg-white text-ink-900 placeholder:text-ink-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all';
-
-function initials(name: string) {
-  return name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
-}
 
 export default function BookAppointment() {
   const [step, setStep] = useState(1);
@@ -81,6 +78,7 @@ export default function BookAppointment() {
   const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
   const [loading, setLoading] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [phoneTouched, setPhoneTouched] = useState(false);
 
   const [formData, setFormData] = useState({
     patient_name: '',
@@ -117,7 +115,7 @@ export default function BookAppointment() {
         // so partially-booked days still show every time option. Capacity falls
         // back to 1 so booking keeps working even before physios are seeded.
         const capacity = Math.max(physios.length, 1);
-        const generated = generateSlots(selectedDate, '09:00', '17:00', 90, capacity);
+        const generated = generateSlots(selectedDate, bookingRules.clinicStart, bookingRules.clinicEnd, bookingRules.slotMinutes, capacity);
         const merged = generated.map(
           gen => existingSlots.find(s => s.start_time === gen.start_time) ?? gen
         );
@@ -147,6 +145,11 @@ export default function BookAppointment() {
   const handleBooking = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedSlot) return;
+    if (phoneError(formData.patient_phone)) {
+      setPhoneTouched(true);
+      document.getElementById('patient-phone')?.focus();
+      return;
+    }
 
     setLoading(true);
     try {
@@ -210,7 +213,7 @@ export default function BookAppointment() {
   if (bookingSuccess) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20">
-        <div className="bg-white p-8 md:p-12 rounded-[2rem] shadow-xl border border-ink-100 text-center">
+        <div className="bg-white p-8 md:p-12 rounded-4xl shadow-xl border border-ink-100 text-center">
           <div className="bg-primary-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-8">
             <CheckCircle2 className="h-10 w-10 text-primary-700" />
           </div>
@@ -229,7 +232,7 @@ export default function BookAppointment() {
                 { label: 'Condition', value: formData.ailment },
               ].map(item => (
                 <div key={item.label}>
-                  <p className="text-[11px] text-ink-400 font-bold uppercase tracking-wider mb-1">{item.label}</p>
+                  <p className="text-xs text-ink-400 font-bold uppercase tracking-wider mb-1">{item.label}</p>
                   <p className="text-ink-900 font-bold">{item.value}</p>
                 </div>
               ))}
@@ -237,19 +240,10 @@ export default function BookAppointment() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              onClick={() => window.print()}
-              className="w-full sm:w-auto bg-white border border-ink-200 text-ink-800 px-8 py-3 rounded-full font-bold hover:bg-ink-50 transition-all flex items-center justify-center gap-2"
-            >
-              <Printer className="h-4 w-4" />
+            <Button variant="secondary" icon={Printer} onClick={() => window.print()} className="w-full sm:w-auto">
               Print Details
-            </button>
-            <button
-              onClick={() => window.location.href = '/'}
-              className="w-full sm:w-auto bg-primary-700 text-white px-8 py-3 rounded-full font-bold hover:bg-primary-800 transition-all"
-            >
-              Return Home
-            </button>
+            </Button>
+            <Button to="/" className="w-full sm:w-auto">Return Home</Button>
           </div>
         </div>
       </div>
@@ -258,11 +252,14 @@ export default function BookAppointment() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-14 lg:py-20">
-      <div className="mb-10 text-center">
-        <p className="text-xs font-bold text-primary-700 uppercase tracking-widest mb-3">Online booking</p>
-        <h1 className="font-display text-4xl md:text-5xl font-semibold text-ink-900 mb-4">Book your session</h1>
-        <p className="text-ink-500">Three quick steps — no account needed.</p>
-      </div>
+      <SectionHeader
+        as="h1"
+        size="page"
+        eyebrow="Online booking"
+        title="Book your session"
+        subtitle="Three quick steps — no account needed."
+        className="mb-10"
+      />
 
       {/* Labeled Progress Stepper */}
       <div className="flex items-start justify-center mb-12">
@@ -277,13 +274,13 @@ export default function BookAppointment() {
                   'w-11 h-11 rounded-full flex items-center justify-center font-bold transition-all border-2',
                   done ? 'bg-primary-700 border-primary-700 text-white'
                     : active ? 'bg-white border-primary-700 text-primary-800 shadow-md shadow-primary-100'
-                    : 'bg-white border-ink-200 text-ink-300'
+                    : 'bg-white border-ink-200 text-ink-400'
                 )}>
                   {done ? <Check className="h-5 w-5" /> : stepNum}
                 </div>
                 <span className={cn(
-                  'mt-2 text-[11px] sm:text-xs font-bold text-center leading-tight',
-                  active || done ? 'text-ink-900' : 'text-ink-300'
+                  'mt-2 text-xs font-bold text-center leading-tight',
+                  active || done ? 'text-ink-900' : 'text-ink-400'
                 )}>
                   {s.label}
                 </span>
@@ -299,7 +296,7 @@ export default function BookAppointment() {
         })}
       </div>
 
-      <div className="bg-white rounded-[2rem] shadow-xl shadow-ink-100/60 border border-ink-100 overflow-hidden">
+      <div className="bg-white rounded-4xl shadow-xl shadow-ink-100/60 border border-ink-100 overflow-hidden">
         {/* Step 1: Date & Therapist */}
         {step === 1 && (
           <div className="p-6 sm:p-8 md:p-12">
@@ -382,13 +379,7 @@ export default function BookAppointment() {
             </div>
 
             <div className="mt-10 flex justify-end">
-              <button
-                onClick={() => setStep(2)}
-                className="bg-primary-700 text-white px-9 py-3.5 rounded-full font-bold hover:bg-primary-800 active:scale-[0.98] transition-all flex items-center group shadow-lg shadow-primary-200"
-              >
-                Choose a Time
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              <Button size="lg" iconRight={ArrowRight} onClick={() => setStep(2)}>Choose a Time</Button>
             </div>
           </div>
         )}
@@ -412,13 +403,8 @@ export default function BookAppointment() {
               <div className="text-center py-12 bg-paper rounded-2xl border border-ink-100">
                 <Calendar className="h-10 w-10 text-ink-300 mx-auto mb-4" />
                 <p className="font-bold text-ink-700 mb-1">No slots left for this date</p>
-                <p className="text-sm text-ink-400 mb-6">Please pick another day, or call us at +91 90746 34870.</p>
-                <button
-                  onClick={() => setStep(1)}
-                  className="bg-primary-700 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-primary-800 transition-all"
-                >
-                  Choose Another Date
-                </button>
+                <p className="text-sm text-ink-400 mb-6">Please pick another day, or call us at {clinic.phoneDisplay}.</p>
+                <Button size="sm" onClick={() => setStep(1)}>Choose Another Date</Button>
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -456,20 +442,10 @@ export default function BookAppointment() {
             )}
 
             <div className="mt-10 flex justify-between items-center">
-              <button
-                onClick={() => setStep(1)}
-                className="text-ink-500 font-bold hover:text-ink-900 px-4 py-3 flex items-center gap-2 transition-colors"
-              >
-                <ArrowLeft className="h-4 w-4" /> Back
-              </button>
-              <button
-                disabled={!selectedSlot}
-                onClick={() => setStep(3)}
-                className="bg-primary-700 text-white px-9 py-3.5 rounded-full font-bold hover:bg-primary-800 active:scale-[0.98] transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center group shadow-lg shadow-primary-200"
-              >
+              <Button variant="ghost" icon={ArrowLeft} onClick={() => setStep(1)}>Back</Button>
+              <Button size="lg" iconRight={ArrowRight} disabled={!selectedSlot} onClick={() => setStep(3)}>
                 Your Details
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </Button>
             </div>
           </div>
         )}
@@ -507,81 +483,58 @@ export default function BookAppointment() {
 
             <form onSubmit={handleBooking} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="patient-name" className="block text-sm font-bold text-ink-700 mb-2">Full Name</label>
-                  <div className="relative">
-                    <User className="absolute left-4 top-3.5 h-5 w-5 text-ink-300" />
-                    <input
-                      id="patient-name"
-                      required
-                      type="text"
-                      placeholder="Your full name"
-                      className={cn(inputStyles, 'pl-12')}
-                      value={formData.patient_name}
-                      onChange={(e) => setFormData({ ...formData, patient_name: e.target.value })}
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="patient-phone" className="block text-sm font-bold text-ink-700 mb-2">Phone Number</label>
-                  <div className="relative">
-                    <Phone className="absolute left-4 top-3.5 h-5 w-5 text-ink-300" />
-                    <input
-                      id="patient-phone"
-                      required
-                      type="tel"
-                      placeholder="+91 98765 43210"
-                      className={cn(inputStyles, 'pl-12')}
-                      value={formData.patient_phone}
-                      onChange={(e) => setFormData({ ...formData, patient_phone: e.target.value })}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="patient-ailment" className="block text-sm font-bold text-ink-700 mb-2">Ailment / Condition</label>
-                <input
-                  id="patient-ailment"
+                <TextField
+                  id="patient-name"
+                  label="Full Name"
+                  icon={User}
                   required
                   type="text"
-                  placeholder="e.g., Lower Back Pain, Sports Injury"
-                  className={inputStyles}
-                  value={formData.ailment}
-                  onChange={(e) => setFormData({ ...formData, ailment: e.target.value })}
+                  autoComplete="name"
+                  placeholder="Your full name"
+                  value={formData.patient_name}
+                  onChange={(e) => setFormData({ ...formData, patient_name: e.target.value })}
+                />
+                <TextField
+                  id="patient-phone"
+                  label="Phone Number"
+                  icon={Phone}
+                  required
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="+91 98765 43210"
+                  hint="We'll send your confirmation on WhatsApp."
+                  error={phoneTouched ? phoneError(formData.patient_phone) : undefined}
+                  value={formData.patient_phone}
+                  onBlur={() => setPhoneTouched(true)}
+                  onChange={(e) => setFormData({ ...formData, patient_phone: e.target.value })}
                 />
               </div>
 
-              <div>
-                <label htmlFor="patient-notes" className="block text-sm font-bold text-ink-700 mb-2">
-                  Additional Notes <span className="font-normal text-ink-400">(optional)</span>
-                </label>
-                <textarea
-                  id="patient-notes"
-                  rows={3}
-                  placeholder="Any specific details you'd like to share..."
-                  className={inputStyles}
-                  value={formData.notes}
-                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                />
-              </div>
+              <TextField
+                id="patient-ailment"
+                label="Ailment / Condition"
+                required
+                type="text"
+                placeholder="e.g., Lower Back Pain, Sports Injury"
+                value={formData.ailment}
+                onChange={(e) => setFormData({ ...formData, ailment: e.target.value })}
+              />
+
+              <TextArea
+                id="patient-notes"
+                label="Additional Notes"
+                optional
+                placeholder="Any specific details you'd like to share..."
+                value={formData.notes}
+                onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+              />
 
               <div className="pt-2 flex justify-between items-center">
-                <button
-                  type="button"
-                  onClick={() => setStep(2)}
-                  className="text-ink-500 font-bold hover:text-ink-900 px-4 py-3 flex items-center gap-2 transition-colors"
-                >
-                  <ArrowLeft className="h-4 w-4" /> Back
-                </button>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="bg-primary-700 text-white px-10 py-4 rounded-full font-bold hover:bg-primary-800 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center gap-2 shadow-lg shadow-primary-200"
-                >
-                  {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <CheckCircle2 className="h-5 w-5" />}
+                <Button variant="ghost" icon={ArrowLeft} onClick={() => setStep(2)}>Back</Button>
+                <Button type="submit" size="lg" icon={CheckCircle2} loading={loading}>
                   Confirm Booking
-                </button>
+                </Button>
               </div>
             </form>
           </div>

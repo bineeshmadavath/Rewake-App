@@ -8,7 +8,8 @@ import {
   Calendar, User, Phone, ClipboardList, Clock, MoreVertical, 
   Loader2, Trash2, Edit2, LogOut, LayoutDashboard, Users, Settings, AlertCircle
 } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { cn, initials } from '../lib/utils';
+import { Badge, Pill, bookingStatusTone, SegmentedControl, ChoiceChip } from '../components/ui';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import { motion, AnimatePresence } from 'motion/react';
@@ -288,7 +289,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
       {/* Sidebar */}
       <aside className="w-full md:w-64 bg-ink-900 text-ink-400 p-6 space-y-8">
         <div className="flex items-center space-x-3 text-white mb-10">
-          <div className="bg-primary-500 p-2 rounded-lg">
+          <div className="bg-primary-500 p-2 rounded-xl">
             <LayoutDashboard className="h-5 w-5 text-white" />
           </div>
           <span className="font-bold text-lg">Admin Panel</span>
@@ -330,7 +331,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
         <div className="pt-10 border-t border-ink-800">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-red-500/10 hover:text-red-500 transition-all"
+            className="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-danger-600 hover:text-white transition-all"
           >
             <LogOut className="h-5 w-5" />
             <span>Logout</span>
@@ -341,16 +342,16 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
       {/* Main Content */}
       <main className="flex-grow p-6 md:p-10 bg-paper overflow-auto">
         {error && (
-          <div className="mb-8 bg-red-50 border border-red-100 p-6 rounded-2xl flex items-start space-x-4">
-            <AlertCircle className="h-6 w-6 text-red-600 flex-shrink-0" />
+          <div className="mb-8 bg-danger-50 border border-danger-600/20 p-6 rounded-2xl flex items-start space-x-4">
+            <AlertCircle className="h-6 w-6 text-danger-700 flex-shrink-0" />
             <div className="flex-grow">
-              <h3 className="font-bold text-red-900">Access Denied</h3>
-              <p className="text-red-700 text-sm">{error}</p>
-              <p className="text-red-600 text-xs mt-2">Logged in as: {user.email}</p>
+              <h3 className="font-bold text-danger-700">Access Denied</h3>
+              <p className="text-danger-700 text-sm">{error}</p>
+              <p className="text-danger-700 text-xs mt-2">Logged in as: {user.email}</p>
             </div>
             <button 
               onClick={() => window.location.reload()}
-              className="bg-red-600 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-red-700 transition-all"
+              className="bg-danger-600 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-danger-700 transition-all"
             >
               Retry
             </button>
@@ -441,22 +442,14 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                         <tr key={booking.id} className="hover:bg-ink-50 transition-colors group">
                           <td className="px-6 py-4">
                             <div className="flex items-center">
-                              <div className="h-10 w-10 rounded-full overflow-hidden mr-3 bg-ink-100 flex items-center justify-center">
-                                <img
-                                  src="/avatar-placeholder.svg"
-                                  alt={booking.patient_name}
-                                  className="w-6 h-6 text-ink-400"
-                                  referrerPolicy="no-referrer"
-                                />
-                              </div>
+                              <span className="h-10 w-10 rounded-full mr-3 bg-ink-100 text-ink-600 flex items-center justify-center text-sm font-bold shrink-0" aria-hidden="true">
+                                {initials(booking.patient_name)}
+                              </span>
                               <div>
                                 <div className="flex items-center space-x-2">
                                   <p className="font-bold text-ink-900">{booking.patient_name}</p>
                                   {isDuplicateBooking(booking) && (
-                                    <span className="bg-amber-100 text-amber-700 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-tighter flex items-center border border-amber-200">
-                                      <AlertCircle className="h-2.5 w-2.5 mr-0.5" />
-                                      Duplicate
-                                    </span>
+                                    <Badge variant="warning" size="sm" icon={AlertCircle}>Duplicate</Badge>
                                   )}
                                 </div>
                                 <p className="text-xs text-ink-500">{booking.patient_phone}</p>
@@ -476,14 +469,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                             <span className="text-sm text-ink-600">{booking.ailment}</span>
                           </td>
                           <td className="px-6 py-4">
-                            <span className={cn(
-                              "px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider",
-                              booking.status === 'confirmed' ? "bg-blue-50 text-blue-600" :
-                              booking.status === 'completed' ? "bg-primary-50 text-primary-700" :
-                              "bg-red-50 text-red-600"
-                            )}>
-                              {booking.status}
-                            </span>
+                            <Pill tone={bookingStatusTone[booking.status] ?? 'neutral'}>{booking.status}</Pill>
                           </td>
                           <td className="px-6 py-4 text-right">
                             <div className="flex items-center justify-end space-x-2 transition-opacity">
@@ -492,14 +478,14 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                                   setEditingBooking(booking);
                                   setIsEditBookingModalOpen(true);
                                 }}
-                                className="p-2 text-ink-600 hover:bg-ink-100 rounded-lg transition-colors"
+                                className="p-2 text-ink-600 hover:bg-ink-100 rounded-xl transition-colors"
                                 title="Edit Booking"
                               >
                                 <Edit2 className="h-5 w-5" />
                               </button>
                               <button
                                 onClick={() => sendWhatsApp(booking)}
-                                className="p-2 text-primary-700 hover:bg-primary-50 rounded-lg transition-colors"
+                                className="p-2 text-primary-700 hover:bg-primary-50 rounded-xl transition-colors"
                                 title="Send WhatsApp"
                               >
                                 <MessageCircle className="h-5 w-5" />
@@ -507,7 +493,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                               {booking.status === 'confirmed' && (
                                 <button
                                   onClick={() => updateBookingStatus(booking.id, 'completed')}
-                                  className="p-2 text-primary-700 hover:bg-primary-50 rounded-lg transition-colors"
+                                  className="p-2 text-primary-700 hover:bg-primary-50 rounded-xl transition-colors"
                                   title="Mark Completed"
                                 >
                                   <CheckCircle className="h-5 w-5" />
@@ -515,14 +501,14 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                               )}
                               <button
                                 onClick={() => updateBookingStatus(booking.id, 'cancelled')}
-                                className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                                className="p-2 text-danger-700 hover:bg-danger-50 rounded-xl transition-colors"
                                 title="Cancel"
                               >
                                 <XCircle className="h-5 w-5" />
                               </button>
                               <button
                                 onClick={() => deleteBooking(booking.id)}
-                                className="p-2 text-ink-400 hover:bg-ink-100 rounded-lg transition-colors"
+                                className="p-2 text-ink-400 hover:bg-ink-100 rounded-xl transition-colors"
                                 title="Delete"
                               >
                                 <Trash2 className="h-5 w-5" />
@@ -557,22 +543,14 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {physios.map(p => (
-                <div key={p.id} className="bg-white p-8 rounded-3xl shadow-sm border border-ink-100 hover:shadow-md transition-all">
+                <div key={p.id} className="bg-white p-8 rounded-2xl shadow-sm border border-ink-100 hover:shadow-md transition-all">
                   <div className="flex items-center justify-between mb-6">
-                    <div className="h-16 w-16 rounded-2xl overflow-hidden bg-ink-100 flex items-center justify-center">
-                      <img
-                        src="/avatar-placeholder.svg"
-                        alt={p.name}
-                        className="w-10 h-10 text-ink-400"
-                        referrerPolicy="no-referrer"
-                      />
+                    <div className="h-16 w-16 rounded-2xl bg-primary-700 text-white flex items-center justify-center font-display text-xl font-semibold" aria-hidden="true">
+                      {initials(p.name)}
                     </div>
-                    <div className={cn(
-                      "px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider",
-                      p.is_active ? "bg-primary-50 text-primary-700" : "bg-ink-100 text-ink-400"
-                    )}>
+                    <Pill tone={p.is_active ? 'success' : 'neutral'} dot>
                       {p.is_active ? 'Active' : 'Inactive'}
-                    </div>
+                    </Pill>
                   </div>
                   <h3 className="text-xl font-bold text-ink-900 mb-1">{p.name}</h3>
                   <p className="text-sm text-primary-700 font-medium mb-6">{p.specialization}</p>
@@ -593,8 +571,8 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                   </div>
 
                   <div className="mt-8 pt-6 border-t border-ink-50 flex justify-end space-x-3">
-                    <button className="p-2 text-ink-400 hover:bg-ink-50 rounded-lg transition-colors"><Edit2 className="h-5 w-5" /></button>
-                    <button className="p-2 text-red-400 hover:bg-red-50 rounded-lg transition-colors"><Trash2 className="h-5 w-5" /></button>
+                    <button className="p-2 text-ink-400 hover:bg-ink-50 rounded-xl transition-colors"><Edit2 className="h-5 w-5" /></button>
+                    <button className="p-2 text-danger-600 hover:bg-danger-50 rounded-xl transition-colors"><Trash2 className="h-5 w-5" /></button>
                   </div>
                 </div>
               ))}
@@ -608,7 +586,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                 <h2 className="font-display text-3xl font-semibold text-ink-900">Slot Management</h2>
                 <p className="text-ink-500">Configure clinic hours and manage appointment slots.</p>
               </div>
-              <div className="bg-white p-8 rounded-3xl shadow-sm border border-ink-100">
+              <div className="bg-white p-8 rounded-2xl shadow-sm border border-ink-100">
                 <p className="text-ink-600">Slot management features are integrated into the booking flow. Admin specific overrides (blocking slots, manual slots) will be available in the next update.</p>
               </div>
           </div>
@@ -629,7 +607,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="relative bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden"
+                className="relative bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden"
               >
                 <div className="p-8 border-b border-ink-100 flex items-center justify-between">
                   <h3 className="text-2xl font-bold text-ink-900">Add New Physiotherapist</h3>
@@ -710,50 +688,25 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                   </div>
 
                   <div className="space-y-4">
-                    <label className="text-sm font-semibold text-ink-700 block">Schedule Basis</label>
-                    <div className="flex space-x-4">
-                      <button
-                        type="button"
-                        onClick={() => setNewPhysio(prev => ({ ...prev, scheduleType: 'daily' }))}
-                        className={cn(
-                          "flex-1 py-3 px-4 rounded-xl font-semibold transition-all border",
-                          newPhysio.scheduleType === 'daily'
-                            ? "bg-primary-700 text-white border-primary-600 shadow-lg shadow-primary-200"
-                            : "bg-white text-ink-600 border-ink-200 hover:border-primary-300"
-                        )}
-                      >
-                        Daily
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setNewPhysio(prev => ({ ...prev, scheduleType: 'weekly' }))}
-                        className={cn(
-                          "flex-1 py-3 px-4 rounded-xl font-semibold transition-all border",
-                          newPhysio.scheduleType === 'weekly'
-                            ? "bg-primary-700 text-white border-primary-600 shadow-lg shadow-primary-200"
-                            : "bg-white text-ink-600 border-ink-200 hover:border-primary-300"
-                        )}
-                      >
-                        Weekly
-                      </button>
-                    </div>
+                    <span className="text-sm font-semibold text-ink-700 block">Schedule Basis</span>
+                    <SegmentedControl
+                      label="Schedule basis"
+                      options={[{ value: 'daily', label: 'Daily' }, { value: 'weekly', label: 'Weekly' }]}
+                      value={newPhysio.scheduleType}
+                      onChange={(v) => setNewPhysio(prev => ({ ...prev, scheduleType: v }))}
+                    />
 
                     {newPhysio.scheduleType === 'weekly' && (
                       <div className="flex flex-wrap gap-2 pt-2">
                         {daysOfWeek.map(day => (
-                          <button
+                          <ChoiceChip
                             key={day}
-                            type="button"
+                            selected={newPhysio.working_days.includes(day)}
                             onClick={() => toggleDay(day)}
-                            className={cn(
-                              "px-3 py-1.5 rounded-lg text-xs font-bold transition-all border",
-                              newPhysio.working_days.includes(day)
-                                ? "bg-primary-50 text-primary-700 border-primary-200"
-                                : "bg-white text-ink-400 border-ink-200 hover:border-ink-300"
-                            )}
+                            aria-label={day}
                           >
                             {day.substring(0, 3)}
-                          </button>
+                          </ChoiceChip>
                         ))}
                       </div>
                     )}
@@ -796,7 +749,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="relative bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden"
+                className="relative bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden"
               >
                 <div className="p-8 border-b border-ink-100 flex items-center justify-between">
                   <h3 className="text-2xl font-bold text-ink-900">Edit Patient Details</h3>

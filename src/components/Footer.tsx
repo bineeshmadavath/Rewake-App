@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Facebook, Twitter, Instagram } from 'lucide-react';
+import { asset } from '../lib/utils';
 
 export default function Footer() {
   return (
@@ -10,7 +11,7 @@ export default function Footer() {
           <div>
             <Link to="/" className="inline-block bg-white rounded-2xl px-5 py-4 mb-5">
               <img
-                src="/logo-vertical.png"
+                src={asset('logo-vertical.png')}
                 alt="Rewake Physio & Rehab"
                 className="h-24 w-auto"
               />
@@ -45,6 +46,7 @@ export default function Footer() {
               <li><Link to="/physios" className="hover:text-primary-300 transition-colors">Our Physios</Link></li>
               <li><Link to="/book" className="hover:text-primary-300 transition-colors">Book Appointment</Link></li>
               <li><Link to="/contact" className="hover:text-primary-300 transition-colors">Contact</Link></li>
+              <li><Link to="/case-study" className="hover:text-primary-300 transition-colors">Case Study</Link></li>
             </ul>
           </div>
 
@@ -82,7 +84,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-ink-800 pt-8 text-center text-xs text-ink-400">
+        <div className="border-t border-ink-800 pt-8 text-center text-xs text-ink-300">
           <p>&copy; {new Date().getFullYear()} Rewake Physio &amp; Rehab. All rights reserved.</p>
         </div>
       </div>

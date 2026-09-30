@@ -57,9 +57,9 @@ class ErrorBoundary extends React.Component<Props, State> {
 
       return (
         <div className="min-h-screen bg-paper flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-white rounded-[2rem] shadow-xl border border-ink-100 p-8 text-center">
-            <div className="bg-red-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <AlertCircle className="h-10 w-10 text-red-600" />
+          <div className="max-w-md w-full bg-white rounded-4xl shadow-xl border border-ink-100 p-8 text-center">
+            <div className="bg-danger-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+              <AlertCircle className="h-10 w-10 text-danger-700" />
             </div>
             <h1 className="font-display text-2xl font-semibold text-ink-900 mb-4">Something went wrong</h1>
             <p className="text-ink-500 mb-8 leading-relaxed">

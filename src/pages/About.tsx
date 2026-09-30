@@ -1,16 +1,15 @@
 import { Award, Heart, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import Logo from '../components/Logo';
+import { Card, IconBadge } from '../components/ui';
+import { fadeUp, fadeScale } from '../lib/motion';
+import { asset } from '../lib/utils';
 
 export default function About() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-24">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.div {...fadeUp}>
           <p className="text-xs font-bold text-primary-700 uppercase tracking-widest mb-3">About us</p>
           <h1 className="font-display text-4xl lg:text-5xl font-semibold text-ink-900 mb-6 leading-tight">
             Dedicated to your <span className="text-primary-700 italic">well-being</span>
@@ -26,28 +25,21 @@ export default function About() {
               { icon: Heart, title: 'Patient-Centered Care', desc: 'We tailor every treatment plan to meet your specific needs and goals.' },
               { icon: ShieldCheck, title: 'Safe Environment', desc: 'We maintain the highest standards of hygiene and safety in our clinic.' },
             ].map((item) => (
-              <div key={item.title} className="flex items-start gap-4 bg-white p-5 rounded-2xl border border-ink-100">
-                <div className="bg-primary-50 p-3 rounded-xl shrink-0">
-                  <item.icon className="h-6 w-6 text-primary-700" />
-                </div>
+              <Card key={item.title} padding="sm" className="flex items-start gap-4">
+                <IconBadge icon={item.icon} />
                 <div>
                   <h3 className="font-extrabold text-ink-900 mb-1">{item.title}</h3>
                   <p className="text-ink-500 text-sm leading-relaxed">{item.desc}</p>
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="relative"
-        >
-          <div className="aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl shadow-ink-200/60">
+        <motion.div {...fadeScale} className="relative">
+          <div className="aspect-[4/3] rounded-4xl overflow-hidden shadow-2xl shadow-ink-200/60">
             <img
-              src="/about-clinic.jpg"
+              src={asset('about-clinic.jpg')}
               alt="Physiotherapist helping a child balance during a pediatric therapy session"
               className="w-full h-full object-cover"
             />
@@ -68,7 +60,7 @@ export default function About() {
       </div>
 
       {/* Stats */}
-      <section className="bg-ink-900 text-white px-8 py-14 md:p-16 rounded-[2rem] shadow-2xl">
+      <section className="bg-ink-900 text-white px-8 py-14 md:p-16 rounded-4xl shadow-2xl">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
           {[
             { label: 'Years Experience', value: '3+' },
