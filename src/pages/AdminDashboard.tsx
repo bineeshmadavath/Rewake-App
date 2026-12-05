@@ -86,11 +86,44 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
     working_hours: { start: '09:00', end: '17:00' },
     scheduleType: 'daily' as 'daily' | 'weekly'
   });
+  const [editingPhysioId, setEditingPhysioId] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isEditBookingModalOpen, setIsEditBookingModalOpen] = useState(false);
   const [editingBooking, setEditingBooking] = useState<Booking | null>(null);
 
   const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+  const DAILY_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const emptyPhysioForm = () => ({
+    name: '',
+    specialization: '',
+    phone: '',
+    working_days: [...DAILY_DAYS],
+    working_hours: { start: '09:00', end: '17:00' },
+    scheduleType: 'daily' as 'daily' | 'weekly'
+  });
+
+  const openAddPhysio = () => {
+    setEditingPhysioId(null);
+    setNewPhysio(emptyPhysioForm());
+    setIsAddPhysioModalOpen(true);
+  };
+
+  const openEditPhysio = (p: Physio) => {
+    const isDaily =
+      p.working_days.length === DAILY_DAYS.length &&
+      DAILY_DAYS.every(d => p.working_days.includes(d));
+    setEditingPhysioId(p.id);
+    setNewPhysio({
+      name: p.name,
+      specialization: p.specialization,
+      phone: p.phone,
+      working_days: [...p.working_days],
+      working_hours: { ...p.working_hours },
+      scheduleType: isDaily ? 'daily' : 'weekly'
+    });
+    setIsAddPhysioModalOpen(true);
+  };
 
   const handleAddPhysio = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,28 +133,30 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
         name: newPhysio.name,
         specialization: newPhysio.specialization,
         phone: newPhysio.phone,
-        working_days: newPhysio.scheduleType === 'daily' 
-          ? ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] 
+        working_days: newPhysio.scheduleType === 'daily'
+          ? [...DAILY_DAYS]
           : newPhysio.working_days,
         working_hours: newPhysio.working_hours,
-        is_active: true
       };
 
-      await addDoc(collection(db, 'physios'), physioData);
+      if (editingPhysioId) {
+        await updateDoc(doc(db, 'physios', editingPhysioId), physioData);
+        toast.success('Physio updated successfully!');
+      } else {
+        await addDoc(collection(db, 'physios'), { ...physioData, is_active: true });
+      }
       setIsAddPhysioModalOpen(false);
-      setNewPhysio({
-        name: '',
-        specialization: '',
-        phone: '',
-        working_days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        working_hours: { start: '09:00', end: '17:00' },
-        scheduleType: 'daily'
-      });
+      setEditingPhysioId(null);
+      setNewPhysio(emptyPhysioForm());
     } catch (err) {
-      console.error("Error adding physio:", err);
-      alert("Failed to add physiotherapist. Please try again.");
+      console.error("Error saving physio:", err);
+      alert("Failed to save physiotherapist. Please try again.");
       try {
-        handleFirestoreError(err, OperationType.WRITE, 'physios');
+        handleFirestoreError(
+          err,
+          OperationType.WRITE,
+          editingPhysioId ? `physios/${editingPhysioId}` : 'physios'
+        );
       } catch (e) {}
     } finally {
       setIsSaving(false);
@@ -232,6 +267,18 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
       } catch (error) {
         console.error("Delete error:", error);
         handleFirestoreError(error, OperationType.DELETE, `bookings/${id}`);
+      }
+    }
+  };
+
+  const deletePhysio = async (id: string, name: string) => {
+    if (window.confirm(`Are you sure you want to remove ${name}?`)) {
+      try {
+        await deleteDoc(doc(db, 'physios', id));
+        toast.success('Physio removed successfully!');
+      } catch (error) {
+        console.error("Delete error:", error);
+        handleFirestoreError(error, OperationType.DELETE, `physios/${id}`);
       }
     }
   };
@@ -533,7 +580,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                 <p className="text-ink-500">Manage your clinical staff and their schedules.</p>
               </div>
               <button
-                onClick={() => setIsAddPhysioModalOpen(true)}
+                onClick={openAddPhysio}
                 className="bg-primary-700 text-white px-6 py-3 rounded-xl font-bold hover:bg-primary-800 transition-all flex items-center"
               >
                 <Users className="mr-2 h-5 w-5" />
@@ -571,8 +618,20 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                   </div>
 
                   <div className="mt-8 pt-6 border-t border-ink-50 flex justify-end space-x-3">
-                    <button className="p-2 text-ink-400 hover:bg-ink-50 rounded-xl transition-colors"><Edit2 className="h-5 w-5" /></button>
-                    <button className="p-2 text-danger-600 hover:bg-danger-50 rounded-xl transition-colors"><Trash2 className="h-5 w-5" /></button>
+                    <button
+                      onClick={() => openEditPhysio(p)}
+                      className="p-2 text-ink-400 hover:bg-ink-50 rounded-xl transition-colors"
+                      title="Edit"
+                    >
+                      <Edit2 className="h-5 w-5" />
+                    </button>
+                    <button
+                      onClick={() => deletePhysio(p.id, p.name)}
+                      className="p-2 text-danger-600 hover:bg-danger-50 rounded-xl transition-colors"
+                      title="Delete"
+                    >
+                      <Trash2 className="h-5 w-5" />
+                    </button>
                   </div>
                 </div>
               ))}
@@ -610,7 +669,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                 className="relative bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden"
               >
                 <div className="p-8 border-b border-ink-100 flex items-center justify-between">
-                  <h3 className="text-2xl font-bold text-ink-900">Add New Physiotherapist</h3>
+                  <h3 className="text-2xl font-bold text-ink-900">{editingPhysioId ? 'Edit Physiotherapist' : 'Add New Physiotherapist'}</h3>
                   <button 
                     onClick={() => setIsAddPhysioModalOpen(false)}
                     className="p-2 hover:bg-ink-100 rounded-full transition-colors"
@@ -725,7 +784,7 @@ export default function AdminDashboard({ user }: AdminDashboardProps) {
                       disabled={isSaving}
                       className="flex-1 py-4 px-6 rounded-xl font-bold bg-ink-900 text-white hover:bg-ink-800 transition-all shadow-xl disabled:opacity-50 flex items-center justify-center"
                     >
-                      {isSaving ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Save Physio'}
+                      {isSaving ? <Loader2 className="h-5 w-5 animate-spin" /> : (editingPhysioId ? 'Update Physio' : 'Save Physio')}
                     </button>
                   </div>
                 </form>
